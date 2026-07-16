@@ -1,0 +1,28 @@
+5-Stage CMOS Ring Oscillator Characterization
+
+Technology: PTM 180 nm BSIM3
+Supply: 1.8 V
+Stages: 5
+PMOS W/L: 1.0um/180nm
+NMOS W/L: 0.4um/180nm
+
+Nominal Results
+Frequency: 1.739 GHz
+Period: 574.86 ps
+Propagation Delay/Stage: 57.49 ps
+Average Current: 86.15 uA
+Average Power: 155.06 uW
+Rise Time: 73.11 ps
+Fall Time: 83.99 ps
+
+VDD Sweep
+1.4 V -> 1.183 GHz, 80.0 uW
+1.6 V -> 1.473 GHz, 115.2 uW
+1.8 V -> 1.739 GHz, 155.1 uW
+2.0 V -> 1.982 GHz, 199.3 uW
+
+Temperature Sweep
+-40 C -> 2.373 GHz, 212.2 uW
+27 C -> 1.736 GHz, 155.7 uW
+85 C -> 1.390 GHz, 125.0 uW
+125 C -> 1.214 GHz, 109.5 uW

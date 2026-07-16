@@ -1,0 +1,37 @@
+# LTspice generated files
+*.raw
+*.log
+*.net
+*.op.raw
+*.plt
+*.bak
+*.tmp
+*.save
+*.wave
+
+# Autosave
+*.autosave
+
+# Operating System
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code
+.vscode/
+
+# Obsidian
+.obsidian/
+
+# Python
+__pycache__/
+*.pyc
+
+# Temporary files
+*.temp
+*.swp
+
+# PDFs generated during editing (optional)
+*.aux
+*.toc
+*.out
