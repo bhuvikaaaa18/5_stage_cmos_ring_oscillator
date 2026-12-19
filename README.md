@@ -28,9 +28,9 @@ Because each inverter introduces a finite propagation delay, the signal continuo
 
 The oscillation frequency is
 
-\[
+$$
 f=\frac{1}{2Nt_p}
-\]
+$$
 
 where
 
@@ -39,12 +39,22 @@ where
 
 ---
 
+## Schematic
+
+![Schematic](Images/Schematic.png)
+
+## Transient Response
+
+![Transient response](Images/Transient_response.png)
+
+---
+
 ## Design Specifications
 
 | Parameter | Value |
 |-----------|-------|
 | Technology | 180 nm PTM BSIM3 |
-| Simulator | LTspice XVII |
+| Simulator | LTspice |
 | Supply Voltage | 1.8 V |
 | PMOS W/L | 1.0 µm / 180 nm |
 | NMOS W/L | 0.4 µm / 180 nm |
@@ -64,16 +74,20 @@ where
 | Rise Time | **73.11 ps** |
 | Fall Time | **83.99 ps** |
 
+Frequency and period were read with waveform cursors. The `.meas` result in the temperature-sweep run is 1.736 GHz at 27 °C, a 0.2% difference.
+
 ---
 
 ## Supply Voltage Characterization
 
 | VDD (V) | Frequency (GHz) | Power (µW) |
 |---------:|----------------:|-----------:|
-| 1.4 | 1.183 | 80.0 |
-| 1.6 | 1.473 | 115.2 |
+| 1.4 | 1.183 | 62.2 |
+| 1.6 | 1.473 | 102.4 |
 | 1.8 | 1.739 | 155.1 |
-| 2.0 | 1.982 | 199.3 |
+| 2.0 | 1.982 | 221.4 |
+
+Power is VDD × average supply current at each supply voltage. Running the sweep from the included schematic reproduces these values to within 0.5%.
 
 ### Frequency vs VDD
 
@@ -108,7 +122,7 @@ where
 
 FFT analysis confirms
 
-- Fundamental frequency ≈ **1.74 GHz**
+- Fundamental peak at ≈ **1.71 GHz** (about 100 MHz bin spacing for a 10 ns run), consistent with the 1.74 GHz transient measurement
 - Presence of expected odd harmonics
 - Harmonic amplitudes decrease with frequency
 
@@ -119,19 +133,20 @@ FFT analysis confirms
 ## Project Structure
 
 ```
-5-Stage-Ring-Oscillator-180nm-LTspice
+5_stage_cmos_ring_oscillator
 │
 ├── README.md
 ├── LICENSE
 ├── .gitignore
 │
 ├── LTspice
-│   ├── Ring_Oscillator.asc
-│   └── Ring_Oscillator.raw
+│   ├── Ring_Oscillator_stage_5.asc
+│   └── Ring_Oscillator_stage_5.raw
 │
 ├── Images
 │   ├── Schematic.png
-│   ├── Transient_Waveform.png
+│   ├── Transient_response.png
+│   ├── stage1.png ... stage5.png
 │   ├── FFT_Analysis.png
 │   ├── VDD_vs_Frequency.png
 │   ├── VDD_vs_Power.png
@@ -140,17 +155,24 @@ FFT analysis confirms
 │
 ├── Results
 │   ├── Measurements.txt
-│   └── Characterization_Tables.pdf
+│   └── 5 Stage CMOS Ring Oscillator Characterization Tables.pdf
 │
 └── Docs
-    └── Project_Documentation.md
+    └── 5-Stage CMOS Ring Oscillator (180 nm PTM BSIM3).pdf
 ```
+
+---
+
+## Model Limitations
+
+- The BSIM3 model cards set only the main 180 nm parameters (TOX, VTH0, U0, VSAT, K1, XJ); all others use simulator defaults.
+- Drain/source areas and perimeters (AD, AS, PD, PS) are not specified, so junction capacitance is not included and the simulated frequency is optimistic.
 
 ---
 
 ## Software Used
 
-- LTspice XVII
+- LTspice
 - 180 nm PTM BSIM3 Device Models
 
 ---
@@ -161,7 +183,7 @@ FFT analysis confirms
 - Voltage-Controlled Oscillator (VCO)
 - Process Corner Analysis
 - Monte Carlo Analysis
-- Cadence Virtuoso Layout
+- Layout
 - Post-Layout Simulation
 
 ---

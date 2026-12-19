@@ -16,10 +16,10 @@ Rise Time: 73.11 ps
 Fall Time: 83.99 ps
 
 VDD Sweep
-1.4 V -> 1.183 GHz, 80.0 uW
-1.6 V -> 1.473 GHz, 115.2 uW
+1.4 V -> 1.183 GHz, 62.2 uW
+1.6 V -> 1.473 GHz, 102.4 uW
 1.8 V -> 1.739 GHz, 155.1 uW
-2.0 V -> 1.982 GHz, 199.3 uW
+2.0 V -> 1.982 GHz, 221.4 uW
 
 Temperature Sweep
 -40 C -> 2.373 GHz, 212.2 uW

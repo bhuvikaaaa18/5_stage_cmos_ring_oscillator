@@ -1,5 +1,6 @@
 # LTspice generated files
 *.raw
+!LTspice/Ring_Oscillator_stage_5.raw
 *.log
 *.net
 *.op.raw
